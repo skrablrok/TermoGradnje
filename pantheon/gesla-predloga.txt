@@ -1,0 +1,6 @@
+# Kopirajte to datoteko v pantheon/.env in vpišite podatke. Datoteke .env NE nalagajte na GitHub (je v .gitignore).
+PANTHEON_URL=https://pantheon.termogradnje.si:8443
+PANTHEON_UPORABNIK=splet
+PANTHEON_GESLO=
+PANTHEON_BAZA=
+PANTHEON_ZETON=

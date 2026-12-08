@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storitve — Termogradnje inženiring d.o.o.</title>
+<meta name="description" content="Celovite inženirske storitve za visokotemperaturne industrijske rešitve: inženiring, načrtovanje, izvedba, prodaja materialov, nadzor in vzdrževanje.">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --ink-faint:#8b96a5;
+  --bg:#ffffff;
+  --bg-soft:#f5f7fa;
+  --bg-deep:#131a24;
+  --bg-deep2:#1c2734;
+  --accent:#e05b1f;
+  --accent-dark:#b8460f;
+  --accent-soft:#fdeee4;
+  --line:#e3e8ef;
+  --radius:0px;
+  --shadow:0 10px 30px rgba(19,26,36,.08);
+  --max:1140px;
+  --ph1:url(slike/web/1.jpg);
+  --ph2:url(slike/web/2.jpg);
+  --ph3:url(slike/web/3.jpg);
+  --phf:url(slike/web/4.jpg);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:72px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:1.06rem}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.logo-img{height:44px;width:auto;display:block}
+.logo-img-mono{filter:brightness(0) invert(1)}
+nav.menu{display:flex;gap:28px;font-size:.94rem;font-weight:600;color:var(--ink-soft)}
+nav.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;padding:12px 24px;border-radius:0;font-weight:700;font-size:.94rem;transition:.2s;cursor:pointer;border:0}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,91,31,.35)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.nav .btn{padding:10px 20px}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;height:2.5px;background:var(--ink);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(19,26,36,.12)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 24px;font-weight:600;color:var(--ink-soft);border-top:1px solid var(--line);font-size:1rem}
+.mobile-menu a:active,.mobile-menu a:hover{color:var(--accent);background:var(--bg-soft)}
+.mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
+.mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
+
+/* ---------- PAGE HERO (full-bleed photo band) ---------- */
+.page-band{position:relative;overflow:hidden;min-height:380px;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center}
+.page-band::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(19,26,36,.93) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.28) 100%)}
+.page-band .wrap{position:relative;z-index:1;padding:110px 24px 56px}
+.page-band .crumb{color:#aab5c2}
+.page-band .crumb a:hover{color:var(--accent)}
+.page-band h1{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 16px;color:#fff}
+.page-band h1 em{font-style:normal;color:var(--accent)}
+.page-band p{color:#c7cfd9;max-width:600px;font-size:1.06rem}
+.crumb{font-size:.82rem;color:var(--ink-faint);margin-bottom:18px}
+.crumb a:hover{color:var(--accent)}
+
+/* ---------- STAT STRIP ---------- */
+.stat-strip{background:var(--bg-deep);padding:0}
+.stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.stat-strip .stat{padding:38px 20px;text-align:center;border-left:1px solid rgba(255,255,255,.12)}
+.stat-strip .stat:first-child{border-left:0}
+.stat-strip .stat b{display:block;font-size:2.2rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.stat-strip .stat span{font-size:.85rem;color:#aab5c2;font-weight:600}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin-top:8px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.02rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--accent);flex:none;transition:.2s;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:14px;color:var(--ink-soft);font-size:.95rem;max-width:680px}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(224,91,31,.2),transparent 65%);pointer-events:none}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band .kicker{color:#f0895a}
+.cta-band h2{color:#fff}
+.cta-band p{color:#b9c3cf;margin:0 auto 28px;max-width:520px}
+
+/* ---------- SERVICES (numbered accordion) ---------- */
+.svc-acc{max-width:920px;margin-top:20px;border-top:1px solid var(--line)}
+.svc-row{border-bottom:1px solid var(--line)}
+.svc-row summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:22px;
+  padding:26px 4px;
+}
+.svc-row summary::-webkit-details-marker{display:none}
+.svc-row summary::after{content:"+";font-size:1.7rem;font-weight:400;color:var(--accent);flex:none;transition:.2s;line-height:1}
+.svc-row[open] summary::after{content:"−"}
+.svc-row .t-num{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--ink-faint);width:30px;flex:none;transition:.2s}
+.svc-row[open] .t-num{color:var(--accent)}
+.svc-row .t-title{font-size:1.28rem;font-weight:700;letter-spacing:-.01em;flex:1;transition:.2s}
+.svc-row:hover .t-title{color:var(--accent)}
+.svc-body{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;padding:2px 4px 36px 52px;align-items:start}
+.svc-body p{color:var(--ink-soft);font-size:1rem;margin-bottom:20px;max-width:480px}
+.svc-points{list-style:none;display:grid;gap:10px;margin-bottom:24px}
+.svc-points li{display:flex;align-items:center;gap:10px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.svc-points li::before{content:"";width:7px;height:7px;flex:none;background:var(--accent);transform:rotate(45deg)}
+.svc-photo{height:220px;background-size:cover;background-position:center}
+.svc-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn-outline{border:2px solid var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:20px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+
+footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem;color:#77828f}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .svc-body{grid-template-columns:1fr;padding-left:4px}
+  .svc-photo{height:180px;order:-1}
+  .f-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  nav.menu{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
+  .svc-row .t-title{font-size:1.1rem}
+  .page-band{min-height:320px}
+  .page-band .wrap{padding-top:96px}
+  .stat-strip .wrap{grid-template-columns:1fr 1fr}
+  .stat-strip .stat:nth-child(3){border-left:0}
+  .stat-strip .stat{border-top:1px solid rgba(255,255,255,.12)}
+  .stat-strip .stat:nth-child(-n+2){border-top:0}
+}
+@media(max-width:420px){
+  .svc-row summary{gap:14px;padding:20px 4px}
+  .svc-row .t-num{width:22px;font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+  /* menu links centred in the header (desktop) */
+  @media(min-width:861px){
+    .nav{position:relative}
+    .nav nav.menu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+    </a>
+    <nav class="menu">
+      <a href="storitve.html" class="active">Storitve</a>
+      <a href="sektorji.html">Sektorji</a>
+      <a href="galerija.html">Galerija</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="reference.html">Reference</a>
+      <a href="trgovina.html">Izdelki</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu">
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="galerija.html">Galerija</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
+    <a href="trgovina.html">Izdelki</a>
+    <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-band" style="background-image:var(--ph3)">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Domov</a> / <span style="color:#fff">Storitve</span></div>
+    <span class="kicker">Naše storitve</span>
+    <h1>Celovite inženirske storitve — <em>od ideje do vzdrževanja</em></h1>
+    <p>Ponujamo celovite inženirske storitve in upravljanje velikih projektov na področju visokotemperaturnih rešitev — en partner, ena odgovornost, šest povezanih storitev. Izberite storitev za več informacij.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="svc-acc">
+      <details class="svc-row" open>
+        <summary><span class="t-num">01</span><span class="t-title">Inženiring</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Od začetnega načrtovanja do izvedbe — celovita tehnična podpora vašemu projektu z rešitvami, preverjenimi v najzahtevnejših industrijskih okoljih.</p>
+            <ul class="svc-points">
+              <li>Podrobni inženirski načrti</li>
+              <li>Tehnične rešitve po meri</li>
+              <li>Toplotni izračuni</li>
+              <li>Termografski pregledi</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+          </div>
+          <div class="svc-photo" style="background-image:var(--ph1)"></div>
+        </div>
+      </details>
+      <details class="svc-row">
+        <summary><span class="t-num">02</span><span class="t-title">Načrtovanje in svetovanje</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Strokovni nasveti in podrobno načrtovanje kompleksnih projektov — s prilagojenimi rešitvami za vaše specifične potrebe in cilje.</p>
+            <ul class="svc-points">
+              <li>Strokovno svetovanje</li>
+              <li>Podrobno projektno načrtovanje</li>
+              <li>Prilagojene rešitve</li>
+              <li>Optimizacija stroškov</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+          </div>
+          <div class="svc-photo" style="background-image:var(--ph2)"></div>
+        </div>
+      </details>
+      <details class="svc-row">
+        <summary><span class="t-num">03</span><span class="t-title">Izvedba</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Od manjših inštalacij do velikih kompleksnih industrijskih postavitev — izkušena ekipa zagotavlja zanesljivo izvedbo v vseh sektorjih.</p>
+            <ul class="svc-points">
+              <li>Vgradnja ognjevzdržnih materialov</li>
+              <li>Toplotne izolacije peči</li>
+              <li>Male in velike postavitve</li>
+              <li>Minimalen zastoj proizvodnje</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+          </div>
+          <div class="svc-photo" style="background-image:var(--ph3)"></div>
+        </div>
+      </details>
+      <details class="svc-row">
+        <summary><span class="t-num">04</span><span class="t-title">Prodaja in dobava</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Zanesljiva dobava preverjenih materialov za visokotemperaturne aplikacije — vse na enem mestu.</p>
+            <ul class="svc-points">
+              <li>Tesnila in tkanine</li>
+              <li>Ognjevzdržni betoni</li>
+              <li>Izolacijski materiali in opeke</li>
+              <li>Keramika, moduli, prefabrikati</li>
+            </ul>
+            <span class="svc-cta">
+              <a class="btn btn-primary" href="trgovina.html">Poglej izdelke</a>
+              <a class="btn btn-outline" href="index.html#kontakt">Povprašajte nas</a>
+            </span>
+          </div>
+          <div class="svc-photo" style="background-image:var(--phf)"></div>
+        </div>
+      </details>
+      <details class="svc-row">
+        <summary><span class="t-num">05</span><span class="t-title">Nadzor</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Hitrost, fleksibilnost in točnost — učinkovito vodenje projektov z zanesljivim nadzorom in redno komunikacijo z naročnikom.</p>
+            <ul class="svc-points">
+              <li>Vodenje projektov</li>
+              <li>Nadzor kakovosti</li>
+              <li>Redna poročila naročniku</li>
+              <li>Izkušene nadzorne ekipe</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+          </div>
+          <div class="svc-photo" style="background-image:var(--ph1)"></div>
+        </div>
+      </details>
+      <details class="svc-row">
+        <summary><span class="t-num">06</span><span class="t-title">Vzdrževanje in servis</span></summary>
+        <div class="svc-body">
+          <div>
+            <p>Redni pregledi, obnove in preventivno vzdrževanje za daljšo življenjsko dobo vaše opreme — ter triažni pregledi za takojšnje ukrepanje.</p>
+            <ul class="svc-points">
+              <li>Redni in triažni pregledi</li>
+              <li>Obnove obzidav</li>
+              <li>Preventivno vzdrževanje</li>
+              <li>Hitra odzivnost</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+          </div>
+          <div class="svc-photo" style="background-image:var(--ph2)"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat"><b>20+</b><span>let izkušenj</span></div>
+    <div class="stat"><b>7</b><span>industrijskih sektorjev</span></div>
+    <div class="stat"><b>6</b><span>celovitih storitev</span></div>
+    <div class="stat"><b>100 %</b><span>predanost kakovosti</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Pogosta vprašanja</span>
+    <h2>Vprašanja o naših storitvah</h2>
+    <p class="lead">Ne najdete odgovora? Pokličite nas na 01 899 50 76 ali nam pišite prek kontaktnega obrazca.</p>
+    <div class="faq">
+      <details open>
+        <summary>Kako poteka prvi stik z vami?</summary>
+        <p>Po povpraševanju se dogovorimo za brezplačen posvet in po potrebi ogled objekta. Na podlagi tega pripravimo tehnično rešitev in transparentno ponudbo.</p>
+      </details>
+      <details>
+        <summary>Ali izvajate tudi manjša popravila, ne le velikih projektov?</summary>
+        <p>Da. Naša ekipa izvaja tako manjše sanacije in vzdrževalna dela kot tudi obsežne industrijske postavitve — pristop prilagodimo obsegu projekta.</p>
+      </details>
+      <details>
+        <summary>Ali lahko materiale in vgradnjo naročimo pri istem izvajalcu?</summary>
+        <p>Da — to je ena od prednosti dela z nami. Materiale iz lastne proizvodnje in preverjene dobave lahko naročite v naši <a href="trgovina.html" style="color:var(--accent);font-weight:700">spletni ponudbi izdelkov</a>, vgradnjo pa izvede ista ekipa, ki pozna specifike projekta.</p>
+      </details>
+      <details>
+        <summary>Kako hitro lahko začnete z izvedbo?</summary>
+        <p>Odvisno od obsega in trenutne zasedenosti ekipe. V prvem pogovoru vam podamo realen okvirni terminski načrt, za nujna vzdrževalna dela pa si prizadevamo za čim hitrejši odziv.</p>
+      </details>
+      <details>
+        <summary>Na katerih področjih delujete?</summary>
+        <p>Delujemo po vsej Sloveniji, projekte pa izvajamo tudi za industrijske obrate v širši regiji. Preverite naše <a href="sektorji.html" style="color:var(--accent);font-weight:700">panoge, s katerimi imamo izkušnje</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="kicker">Pogovoriva se</span>
+    <h2>Imate projekt, ki potrebuje zanesljivega partnerja?</h2>
+    <p>Opišite nam vaš izziv — odgovorimo hitro in konkretno, običajno še isti delovni dan.</p>
+    <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo-img" src="slike/logo-svetel.png" alt="Termogradnje">
+        </a>
+        <p style="margin-top:16px;font-size:.92rem;max-width:320px">Natančnost v izvedbi. Celovite inženirske storitve za visokotemperaturne industrijske rešitve.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="trgovina.html">Izdelki</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Cankarjeva cesta 1, 1270 Litija</li>
+          <li><a href="tel:+38618995076">01 899 50 76</a></li>
+          <li><a href="mailto:info@termogradnje.si">info@termogradnje.si</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Termogradnje inženiring d.o.o. Vse pravice pridržane.</span>
+      <span>Politika sistema vodenja · Varovanje osebnih podatkov</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var menu=document.querySelector('.mobile-menu');
+  toggle.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>
+<script src="js/gladko-drsenje.js"></script>
+</body>
+</html>

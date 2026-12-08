@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference — Termogradnje inženiring d.o.o.</title>
+<meta name="description" content="Zaupajo nam vodilna industrijska podjetja v Sloveniji: Acroni Jesenice, Cementarna Anhovo, Termoelektrarna Šoštanj in drugi.">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --ink-faint:#8b96a5;
+  --bg:#ffffff;
+  --bg-soft:#f5f7fa;
+  --bg-deep:#131a24;
+  --bg-deep2:#1c2734;
+  --accent:#e05b1f;
+  --accent-dark:#b8460f;
+  --accent-soft:#fdeee4;
+  --line:#e3e8ef;
+  --radius:0px;
+  --shadow:0 10px 30px rgba(19,26,36,.08);
+  --max:1140px;
+  --pt1:url(slike/web/1.jpg);
+  --pt2:url(slike/web/2.jpg);
+  --pt3:url(slike/web/3.jpg);
+  --pt4:url(slike/web/4.jpg);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:72px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:1.06rem}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.logo-img{height:34px;width:auto;display:block}
+.logo-img-mono{filter:brightness(0) invert(1)}
+nav.menu{display:flex;gap:28px;font-size:.94rem;font-weight:600;color:var(--ink-soft)}
+nav.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;padding:12px 24px;border-radius:0;font-weight:700;font-size:.94rem;transition:.2s;cursor:pointer;border:0}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,91,31,.35)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.nav .btn{padding:10px 20px}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;height:2.5px;background:var(--ink);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(19,26,36,.12)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 24px;font-weight:600;color:var(--ink-soft);border-top:1px solid var(--line);font-size:1rem}
+.mobile-menu a:active,.mobile-menu a:hover{color:var(--accent);background:var(--bg-soft)}
+.mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
+.mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
+
+/* ---------- PAGE HERO (full-bleed photo band) ---------- */
+.page-band{position:relative;overflow:hidden;min-height:380px;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center}
+.page-band::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(19,26,36,.93) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.28) 100%)}
+.page-band .wrap{position:relative;z-index:1;padding:110px 24px 56px}
+.page-band .crumb{color:#aab5c2}
+.page-band .crumb a:hover{color:var(--accent)}
+.page-band h1{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 16px;color:#fff}
+.page-band h1 em{font-style:normal;color:var(--accent)}
+.page-band p{color:#c7cfd9;max-width:600px;font-size:1.06rem}
+.crumb{font-size:.82rem;color:var(--ink-faint);margin-bottom:18px}
+.crumb a:hover{color:var(--accent)}
+
+/* ---------- PULL QUOTE ---------- */
+.quote-band{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff;position:relative;overflow:hidden;text-align:center}
+.quote-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(224,91,31,.16),transparent 65%);pointer-events:none}
+.quote-band .wrap{position:relative;z-index:1}
+.qmark{font-size:4.5rem;line-height:.6;color:var(--accent);display:block;margin-bottom:20px;font-weight:800}
+.quote-band blockquote{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:600;max-width:780px;margin:0 auto 20px;letter-spacing:-.01em;line-height:1.4}
+.quote-band cite{color:#8b96a5;font-style:normal;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- SECTORS CROSS-LINK ---------- */
+.xlink-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.xlink-pill{display:flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--line);font-weight:700;font-size:.92rem;color:var(--ink);transition:.2s}
+.xlink-pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{background:var(--accent);color:#fff;text-align:center}
+.cta-band h2{color:#fff}
+.cta-band p{color:#fdeee4;margin:0 auto 28px;max-width:520px}
+.cta-band .btn-primary{background:#fff;color:var(--accent-dark);box-shadow:none}
+.cta-band .btn-primary:hover{background:var(--ink);color:#fff}
+
+/* ---------- REFERENCES ---------- */
+.refs{background:var(--bg-soft)}
+.ref-strip{margin-top:8px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:stretch}
+.ref{flex:1;min-width:240px;display:flex;flex-direction:column;font-weight:800;font-size:1.35rem;letter-spacing:-.015em;color:var(--ink)}
+.ref-media{position:relative;height:190px;margin-bottom:18px;overflow:hidden;background:linear-gradient(150deg,var(--bg-deep2) 0%,#33414f 100%);display:flex;align-items:center;justify-content:center}
+.ref-media::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 150px at 70% 25%,rgba(224,91,31,.32),transparent 65%)}
+.ref-name{padding-left:22px;border-left:3px solid var(--accent)}
+.ref small{display:block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase}
+.ref-desc{padding-left:22px;margin-top:10px;font-size:.92rem;font-weight:500;color:var(--ink-soft);letter-spacing:normal}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .logo-img{filter:brightness(0) invert(1)}
+footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem;color:#77828f}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .f-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  nav.menu{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
+  .ref-strip{flex-direction:column;gap:26px}
+  .page-band{min-height:320px}
+  .page-band .wrap{padding-top:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+    </a>
+    <nav class="menu">
+      <a href="storitve.html">Storitve</a>
+      <a href="sektorji.html">Sektorji</a>
+      <a href="proces.html">Kako delamo</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="reference.html" class="active">Reference</a>
+      <a href="trgovina.html">Izdelki</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="index.html#kontakt">Kontakt</a>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu">
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="proces.html">Kako delamo</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
+    <a href="trgovina.html">Izdelki</a>
+    <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-band" style="background-image:var(--pt4)">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Domov</a> / <span style="color:#fff">Reference</span></div>
+    <span class="kicker">Reference</span>
+    <h1>Zaupajo nam <em>vodilna industrijska podjetja</em></h1>
+    <p>Naše delo govori zase — v najzahtevnejših industrijskih okoljih v Sloveniji, kjer napake niso dovoljene.</p>
+  </div>
+</div>
+
+<section class="refs">
+  <div class="wrap">
+    <span class="kicker">Izbrane reference</span>
+    <h2>Podjetja, ki so nam zaupala svoje projekte</h2>
+    <p class="lead">Vsak od teh projektov je zahteval prilagojeno tehnično rešitev in natančno izvedbo, kjer napake niso bile možnost.</p>
+    <div class="ref-strip">
+      <div class="ref">
+        <div class="ref-media photo" style="background-image:var(--pt1);background-size:cover;background-position:center"></div>
+        <div class="ref-name">Acroni Jesenice<small>Jeklarska industrija</small></div>
+        <p class="ref-desc">Vgradnja in vzdrževanje ognjevzdržnih oblog v jeklarski proizvodnji.</p>
+      </div>
+      <div class="ref">
+        <div class="ref-media photo" style="background-image:var(--pt2);background-size:cover;background-position:center"></div>
+        <div class="ref-name">Cementarna Anhovo<small>Cementna industrija</small></div>
+        <p class="ref-desc">Obloge rotacijskih peči in izmenjevalnikov, odporne na visoke temperature in abrazijo.</p>
+      </div>
+      <div class="ref">
+        <div class="ref-media photo" style="background-image:var(--pt3);background-size:cover;background-position:center"></div>
+        <div class="ref-name">Termoelektrarna Šoštanj<small>Energetika</small></div>
+        <p class="ref-desc">Toplotnoizolacijske rešitve za zanesljivo in varno obratovanje energetskih naprav.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <div class="wrap">
+    <span class="qmark">„</span>
+    <blockquote>Med naše cenjene partnerje sodijo Acroni Jesenice, Cementarna Anhovo in Termoelektrarna Šoštanj — projekti, kjer napake niso dovoljene.</blockquote>
+    <cite>Termogradnje inženiring d.o.o.</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Panoge</span>
+    <h2>Izkušnje na sedmih industrijskih področjih</h2>
+    <p class="lead">Naše reference segajo čez cementno, jeklarsko in energetsko industrijo — a naše izkušnje pokrivajo širši nabor panog.</p>
+    <div class="xlink-list">
+      <a class="xlink-pill" href="sektorji.html">Apno in cement</a>
+      <a class="xlink-pill" href="sektorji.html">Biomasni kotli</a>
+      <a class="xlink-pill" href="sektorji.html">Livarne in jeklarska industrija</a>
+      <a class="xlink-pill" href="sektorji.html">Petrokemična industrija</a>
+      <a class="xlink-pill" href="sektorji.html">Livarne aluminija</a>
+      <a class="xlink-pill" href="sektorji.html">Sežigalnice</a>
+      <a class="xlink-pill" href="sektorji.html">Tovarne opek</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="kicker" style="color:#fdeee4">Pridružite se jim</span>
+    <h2>Postanite naša naslednja referenca</h2>
+    <p>Povejte nam o vašem projektu — pripravimo tehnično rešitev in konkretno ponudbo.</p>
+    <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo-img logo-img-mono" src="slike/logo.png" alt="Termogradnje">
+        </a>
+        <p style="margin-top:16px;font-size:.92rem;max-width:320px">Natančnost v izvedbi. Celovite inženirske storitve za visokotemperaturne industrijske rešitve.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="proces.html">Kako delamo</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="trgovina.html">Izdelki</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Cankarjeva cesta 1, 1270 Litija</li>
+          <li><a href="tel:+38618995076">01 899 50 76</a></li>
+          <li><a href="mailto:info@termogradnje.si">info@termogradnje.si</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Termogradnje inženiring d.o.o. Vse pravice pridržane.</span>
+      <span>Politika sistema vodenja · Varovanje osebnih podatkov</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var menu=document.querySelector('.mobile-menu');
+  toggle.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+Ident;Naziv;Klasifikacija;EM;Prodajna cena;Zaloga;Opis;Max temperatura;Gostota;Slika;Tehnièni list;Splet;Aktiven
+TG1400;Ognjevzdržni beton TG-1400;BETONI;vreèa 25 kg;38,50;12;Univerzalni gosti ognjevzdržni beton za obloge industrijskih peèi, kurišè in kanalov dimnih plinov.;1400;2.200 kg/m3;;;D;D
+TGLW1100;Izolacijski lahki beton TG-LW 1100;BETONI;vreèa 25 kg;44,90;12;Lahki izolacijski beton z nizko toplotno prevodnostjo za podložne izolacijske sloje.;1100;1.100 kg/m3;;;D;D
+TGCAST;Samorazlivni beton TG-Cast 1600;BETONI;vreèa 25 kg;62,00;0;Nizkocementni samorazlivni beton za zahtevne monolitne obloge - livarne, ponovce, gorilniki.;1600;2.450 kg/m3;;;D;D
+SK34;Šamotna opeka SK-34;OPEKE;kos · 230x114x64 mm;2,85;12;Klasièna šamotna opeka za zidane obloge peèi, kaminov in dimnikov. Al2O3 >= 34 %.;1350;2.100 kg/m3;;;D;D
+VG60;Visokoglinièna opeka VG-60;OPEKE;kos · 230x114x64 mm;6,40;12;Opeka z visoko vsebnostjo Al2O3 (60 %) za cone z višjimi temperaturami in obrabo.;1500;2.500 kg/m3;;;D;D
+JM23;Izolacijska opeka JM-23;OPEKE;kos · 230x114x64 mm;4,95;0;Lahka porozna izolacijska opeka za zadnje izolacijske sloje - velik prihranek energije.;1260;480 kg/m3;;;D;D
+KV128;Keramièna vlakna - odeja 128;IZOLACIJA;rola · 7,3 m2 (25 mm);89,00;12;Odeja iz keramiènih vlaken za tesnjenje, dilatacije in visokotemperaturno izolacijo.;1260;128 kg/m3;;;D;D
+KALSIL;Kalcij-silikatna plošèa KS-1000;PLOSCE;kos · 1000x500x50 mm;27,50;12;Toga izolacijska plošèa za podložno izolacijo peèi, kotlov in dimnih kanalov.;1000;240 kg/m3;;;D;D
+VERM800;Vermikulitna plošèa V-800;PLOSCE;kos · 1000x610x30 mm;19,90;12;Ekonomièna plošèa za toplotno zašèito do 800 °C - kamini, kotli, industrijska vrata.;800;450 kg/m3;;;D;D
+ZBLOK;Modul iz keramiènih vlaken Z-blok 1300;PLOSCE;kos · 300x300x300 mm;34,00;0;Predkomprimiran modul za hitro montažo stropov in sten visokotemperaturnih peèi.;1300;190 kg/m3;;;D;D
+TGM1500;Ognjevzdržna malta TG-M 1500;MALTE;vreèa 25 kg;41,00;12;Zidarska malta za polaganje šamotnih in visokogliniènih opek s tankimi fugami.;1500;-;;;D;D
+TGK1200;Ognjevzdržni kit TG-K 1200;MALTE;kartuša 310 ml;12,80;12;Pripravljen kit za tesnjenje razpok, fug in prebojev v visokotemperaturnih oblogah.;1200;-;;;D;D
+VRV20;Tesnilna vrvica iz keramiènih vlaken fi20;TESNILA;tekoèi meter;6,20;12;Pletena tesnilna vrvica za vrata peèi, kotlov in dimniške prikljuèke.;1100;-;;;D;D
+HT750;Tkanina iz steklenih vlaken HT-750;TESNILA;m2;14,50;0;Tkanina za varilne zavese, kompenzatorje in toplotno zašèito instalacij.;750;-;;;D;D
+AL2O3;Tehnièna keramika - cevka Al2O3;KERAMIKA;kos · fi15x300 mm;8,90;0;Visokoèista aluminij-oksidna keramièna cevka za termoelemente in gorilniške sisteme.;1700;3.800 kg/m3;;;D;D
+GORKAMEN;Prefabriciran gorilniški kamen;PREFABRIKATI;kos · po naèrtu;;0;Vnaprej ulit in žgan gorilniški kamen po merah vašega gorilnika - iz lastne proizvodnje. Cena po ponudbi.;1600;2.400 kg/m3;;;D;D
+KP1200;Komorna peè KP-1200 · 60 l;PECI;kos;4890,00;0;Elektrièna komorna peè s programskim regulatorjem - toplotna obdelava, žganje keramike, laboratoriji.;1200;230 V / 7 kW;;;D;D
+TPAL300;Talilna peè za aluminij TP-Al 300;PECI;kos · po konfiguraciji;;0;Plinska talilna peè za aluminij s kompletno ognjevzdržno oblogo iz lastne proizvodnje. Cena po ponudbi.;1100;kapaciteta 300 kg Al;;;D;D
+SK450;Sušilna komora SK-450;PECI;kos;2350,00;0;Industrijska sušilna komora za sušenje oblog, elektrod in vzorcev do 450 °C.;450;400 V / 9 kW · 250 l;;;D;D
+G90;Plinski gorilnik G-90;PECI;kos;1180,00;0;Modulirni plinski gorilnik za industrijske peèi in sušilnice, z avtomatiko vžiga in nadzorom plamena.;1600;30-90 kW;;;D;D
+CA40;Aluminatni cement CA-40;CEMENTI;vreèa 25 kg;21,90;12;Ognjevzdržni aluminatni cement za pripravo betonov in malt do 1300 °C.;1300;Al2O3 >= 40 %;;;D;D
+CA70;Aluminatni cement CA-70;CEMENTI;vreèa 25 kg;48,00;0;Visokoèisti aluminatni cement za najzahtevnejše ognjevzdržne betone do 1650 °C.;1650;Al2O3 >= 70 %;;;D;D
+CEM425;Portlandski cement CEM I 42,5 R;CEMENTI;vreèa 25 kg;4,20;12;Klasièni gradbeni cement za temelje, podlage in splošna betonska dela ob montaži.;;42,5 R;;;D;D
+PIROMETER;Digitalni pirometer IR-1600;ORODJE;kos;249,00;12;Brezkontaktno IR merjenje temperature oblog, talin in dimnih plinov z nastavljivo emisivnostjo.;1600;merilno obmoèje do 1600 °C;;;D;D
+MESALNIK;Mešalnik za beton 140 l;ORODJE;kos;389,00;0;Prekucni mešalnik za pripravo ognjevzdržnih betonov in malt na gradbišèu.;;230 V / 650 W;;;D;D
+VIBIGLA;Vibracijska igla VI-38;ORODJE;kos;159,00;0;Za zgošèevanje samorazlivnih in vibriranih ognjevzdržnih betonov brez zraènih žepov.;;fi38 mm · 3 m gibka gred;;;D;D
+ZLICA;Zidarska žlica za šamot;ORODJE;kos;12,90;12;Ozka zidarska žlica za natanèno polaganje šamotnih opek s tankimi fugami.;;nerjavno jeklo · 180 mm;;;D;D
+ROKAVICE;Zašèitne rokavice HT-500;ORODJE;par;24,90;12;Toplotno odporne rokavice za delo ob vroèih površinah do 500 °C.;500;aramid/usnje;;;D;D
+REZPLOSCA;Diamantna rezalna plošèa fi230;ORODJE;kos;34,50;12;Za suho rezanje šamotnih in visokogliniènih opek ter izolacijskih plošè.;;fi230 x 22,2 mm;;;D;D
+SRV-001;Montaža obloge (ura);STORITVE;h;45,00;;Interna storitev;;;;;N;D
+INT-77;Paleta EUR (povratna);INTERNO;kos;;40;;;;;;N;D
+TG-OLD;Stari beton TG-900;BETONI;vreèa 25 kg;;0;Ukinjen artikel;900;;;;D;N

@@ -1,0 +1,10 @@
+{
+  "_opomba": "Ročna dopolnila po PANTHEON šifri (Ident). Kar je tu, prepiše podatek iz PANTHEON-a — npr. slika, tehnični list ali boljši opis za splet. Primer spodaj; ključ mora biti točna šifra.",
+  "PRIMER-SIFRA": {
+    "img": "slike/izdelki/primer.jpg",
+    "pdf": "dokumenti/primer-tehnicni-list.pdf",
+    "desc": "Opis, ki se na spletu prikaže namesto opisa iz PANTHEON-a.",
+    "temp": 1400,
+    "badge": "own"
+  }
+}

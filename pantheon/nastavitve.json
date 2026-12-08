@@ -1,0 +1,89 @@
+{
+  "_opomba": "Nastavitve povezave PANTHEON → spletna stran. Gesel NE pišite sem (glej NAVODILA.md). Vrednosti z oznako POTRDI je treba po pogovoru s stranko/Datalab partnerjem preveriti.",
+
+  "vir": "datoteka",
+  "datoteka": "pantheon/primer-izvoz.csv",
+  "izhod": "data/products.js",
+
+  "api": {
+    "_opomba": "PANTHEON Web Service (PAWS). Poti in imena polj POTRDI pri Datalab partnerju (Swagger: <naslov>/swagger). {UPORABNIK} {GESLO} {BAZA} {ZETON} {STRAN} {VELIKOST} {ZAMIK} {IDENT} se zamenjajo samodejno.",
+    "url": "",
+    "baza": "",
+    "casovnaOmejitevSekund": 60,
+    "prijava": {
+      "pot": "/api/Login/Login",
+      "metoda": "POST",
+      "telo": { "username": "{UPORABNIK}", "password": "{GESLO}", "database": "{BAZA}" },
+      "zeton": "token"
+    },
+    "glavaZetona": "Authorization",
+    "oblikaZetona": "Bearer {ZETON}",
+    "artikli": {
+      "pot": "/api/Ident/GetIdents",
+      "metoda": "POST",
+      "telo": { "page": "{STRAN}", "pageSize": "{VELIKOST}" },
+      "seznam": "",
+      "velikostStrani": 500,
+      "prvaStran": 1
+    },
+    "slike": {
+      "pot": "/api/Ident/GetPicture?ident={IDENT}",
+      "metoda": "GET",
+      "polje": "picture"
+    }
+  },
+
+  "polja": {
+    "_opomba": "levo: polje na strani · desno: ime stolpca v izvozu ali polja v API odgovoru. Za API so imena običajno acIdent, acName, acClassif, acUM, anSalePrice … (POTRDI s --test-povezave).",
+    "sifra": "Ident",
+    "naziv": "Naziv",
+    "kategorija": "Klasifikacija",
+    "enota": "EM",
+    "cena": "Prodajna cena",
+    "zaloga": "Zaloga",
+    "opis": "Opis",
+    "temperatura": "Max temperatura",
+    "tehnicniPodatek": "Gostota",
+    "slika": "Slika",
+    "tehnicniList": "Tehnični list",
+    "aktiven": "Aktiven"
+  },
+
+  "filter": {
+    "_opomba": "Samo artikli, kjer je to polje 'D' / 'Da' / '1' / 'X', gredo na splet. Če stranka nima takega polja, nastavite \"polje\": \"\".",
+    "polje": "Splet",
+    "vrednosti": ["D", "Da", "1", "X", "T", "true"]
+  },
+  "aktivneVrednosti": ["D", "Da", "1", "T", "true", "x"],
+
+  "kategorije": {
+    "_opomba": "levo: klasifikacija v PANTHEON-u · desno: kategorija na strani. false = nikoli na splet.",
+    "BETONI": "Betoni",
+    "OPEKE": "Opeke",
+    "IZOLACIJA": "Izolacijski materiali",
+    "PLOSCE": "Plošče in moduli",
+    "MALTE": "Malte in kiti",
+    "TESNILA": "Tesnila in tkanine",
+    "KERAMIKA": "Keramika",
+    "PREFABRIKATI": "Prefabrikati",
+    "PECI": "Peči in oprema",
+    "CEMENTI": "Cementi",
+    "ORODJE": "Orodje",
+    "STORITVE": false,
+    "INTERNO": false
+  },
+  "neznaneKategorije": "preskoci",
+  "privzetaKategorija": "Ostalo",
+  "privzetaEnota": "kos",
+
+  "prikaziCene": false,
+  "lastnaProizvodnja": [],
+
+  "slike": { "mapa": "slike/izdelki", "prenesi": false },
+  "tehnicniListi": { "mapa": "dokumenti" },
+
+  "varnost": {
+    "_opomba": "Če pride naenkrat več kot 50 % manj artiklov kot prej, se nič ne zapiše (npr. napaka v filtru).",
+    "najvecjiPadec": 0.5
+  }
+}

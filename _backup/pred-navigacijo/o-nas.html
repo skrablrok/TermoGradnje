@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O nas — Termogradnje inženiring d.o.o.</title>
+<meta name="description" content="Termogradnje inženiring d.o.o. je specializirano podjetje za vgradnjo ognjevzdržnih in toplotnoizolacijskih materialov v industrijske peči. Več kot 20 let izkušenj.">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --ink-faint:#8b96a5;
+  --bg:#ffffff;
+  --bg-soft:#f5f7fa;
+  --bg-deep:#131a24;
+  --bg-deep2:#1c2734;
+  --accent:#e05b1f;
+  --accent-dark:#b8460f;
+  --accent-soft:#fdeee4;
+  --line:#e3e8ef;
+  --radius:0px;
+  --shadow:0 10px 30px rgba(19,26,36,.08);
+  --max:1140px;
+  --ph3:url(slike/web/3.jpg);
+  --phf:url(slike/web/4.jpg);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:72px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:1.06rem}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.logo-img{height:34px;width:auto;display:block}
+.logo-img-mono{filter:brightness(0) invert(1)}
+nav.menu{display:flex;gap:28px;font-size:.94rem;font-weight:600;color:var(--ink-soft)}
+nav.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;padding:12px 24px;border-radius:0;font-weight:700;font-size:.94rem;transition:.2s;cursor:pointer;border:0}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,91,31,.35)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.nav .btn{padding:10px 20px}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;height:2.5px;background:var(--ink);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(19,26,36,.12)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 24px;font-weight:600;color:var(--ink-soft);border-top:1px solid var(--line);font-size:1rem}
+.mobile-menu a:active,.mobile-menu a:hover{color:var(--accent);background:var(--bg-soft)}
+.mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
+.mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
+
+/* ---------- PAGE HERO (full-bleed photo band) ---------- */
+.page-band{position:relative;overflow:hidden;min-height:380px;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center}
+.page-band::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(19,26,36,.93) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.28) 100%)}
+.page-band .wrap{position:relative;z-index:1;padding:110px 24px 56px}
+.page-band .crumb{color:#aab5c2}
+.page-band .crumb a:hover{color:var(--accent)}
+.page-band h1{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 16px;color:#fff}
+.page-band h1 em{font-style:normal;color:var(--accent)}
+.page-band p{color:#c7cfd9;max-width:600px;font-size:1.06rem}
+.crumb{font-size:.82rem;color:var(--ink-faint);margin-bottom:18px}
+.crumb a:hover{color:var(--accent)}
+
+/* ---------- STAT STRIP ---------- */
+.stat-strip{background:var(--bg-deep);padding:0}
+.stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.stat-strip .stat{padding:38px 20px;text-align:center;border-left:1px solid rgba(255,255,255,.12)}
+.stat-strip .stat:first-child{border-left:0}
+.stat-strip .stat b{display:block;font-size:2.2rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.stat-strip .stat span{font-size:.85rem;color:#aab5c2;font-weight:600}
+
+/* ---------- REASONS ---------- */
+.reasons{background:var(--bg-soft)}
+.reasons-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:44px}
+.reason{display:flex;gap:16px;align-items:flex-start}
+.reason .ricon{width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center}
+.reason .ricon svg{width:18px;height:18px}
+.reason b{display:block;font-size:1rem;margin-bottom:4px}
+.reason p{color:var(--ink-soft);font-size:.92rem}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(224,91,31,.2),transparent 65%);pointer-events:none}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band .kicker{color:#f0895a}
+.cta-band h2{color:#fff}
+.cta-band p{color:#b9c3cf;margin:0 auto 28px;max-width:520px}
+
+/* ---------- MEDIA PANELS ---------- */
+.media-box{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);
+  display:flex;align-items:center;justify-content:center;
+  min-height:340px;
+}
+.media-box::after{content:"";position:absolute;inset:0;background:radial-gradient(320px 240px at 75% 20%,rgba(224,91,31,.28),transparent 65%)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-bottom:52px}
+
+/* ---------- VALUES ---------- */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+.value{padding:0 6px}
+.value h3{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin-bottom:8px}
+.value .dot{width:10px;height:10px;background:var(--accent);flex:none}
+.value p{color:var(--ink-soft);font-size:.94rem}
+.mission{
+  margin-top:56px;background:var(--accent-soft);
+  border-left:5px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  padding:30px 34px;font-size:1.18rem;font-weight:600;color:var(--ink);
+  max-width:820px;
+}
+.mission small{display:block;margin-top:8px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .logo-img{filter:brightness(0) invert(1)}
+footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem;color:#77828f}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .about-grid{grid-template-columns:1fr}
+  .media-box{min-height:240px}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  nav.menu{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
+  .values-grid{grid-template-columns:1fr}
+  .mission{padding:24px 22px;font-size:1.05rem}
+  .page-band{min-height:320px}
+  .page-band .wrap{padding-top:96px}
+  .stat-strip .wrap{grid-template-columns:1fr 1fr}
+  .stat-strip .stat:nth-child(3){border-left:0}
+  .stat-strip .stat{border-top:1px solid rgba(255,255,255,.12)}
+  .stat-strip .stat:nth-child(-n+2){border-top:0}
+  .reasons-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+    </a>
+    <nav class="menu">
+      <a href="storitve.html">Storitve</a>
+      <a href="sektorji.html">Sektorji</a>
+      <a href="proces.html">Kako delamo</a>
+      <a href="o-nas.html" class="active">O nas</a>
+      <a href="reference.html">Reference</a>
+      <a href="trgovina.html">Izdelki</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="index.html#kontakt">Kontakt</a>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu">
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="proces.html">Kako delamo</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
+    <a href="trgovina.html">Izdelki</a>
+    <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-band" style="background-image:var(--phf)">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Domov</a> / <span style="color:#fff">O nas</span></div>
+    <span class="kicker">O nas</span>
+    <h1>Vaš zanesljiv partner za <em>visokotemperaturne rešitve</em></h1>
+    <p>Termogradnje inženiring d.o.o. je specializirano podjetje za vgradnjo ognjevzdržnih in toplotnoizolacijskih materialov v industrijske peči. Z več kot 20 leti izkušenj gradimo dolgoročna partnerstva, ki temeljijo na zaupanju in kakovosti.</p>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat"><b>20+</b><span>let izkušenj</span></div>
+    <div class="stat"><b>7</b><span>industrijskih sektorjev</span></div>
+    <div class="stat"><b>6</b><span>celovitih storitev</span></div>
+    <div class="stat"><b>100 %</b><span>predanost kakovosti</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="kicker">Poslanstvo in vizija</span>
+        <h2>Zakaj smo tu</h2>
+        <p class="lead">Naše poslanstvo so hitre in kakovostne storitve vgradnje, ki temeljijo na partnerstvu in medsebojnem zaupanju. Naša vizija je postati vodilno podjetje za montažo izolacijskih in ognjevzdržnih materialov v industrijskih pečeh — z ekipo, ki pozna specifike vsake panoge, od cementarn do sežigalnic.</p>
+      </div>
+      <div class="media-box photo" style="background-image:var(--ph3);background-size:cover;background-position:center"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value">
+        <h3><span class="dot"></span>Zaupanje</h3>
+        <p>Dolgoročni odnosi s strankami, zgrajeni na zanesljivosti in doslednem izpolnjevanju obljub.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Odličnost</h3>
+        <p>Zasledujemo najvišje standarde kakovosti pri vsakem projektu, ne glede na njegov obseg.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Inovativnost</h3>
+        <p>Nenehno izboljšujemo procese in rešitve ter sledimo razvoju materialov in tehnologij.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Trajnost</h3>
+        <p>Zavezani smo okoljski odgovornosti in energetsko učinkovitim rešitvam.</p>
+      </div>
+    </div>
+    <div class="mission">
+      »Hitre in kakovostne storitve vgradnje, ki temeljijo na partnerstvu in medsebojnem zaupanju.«
+      <small>Naše poslanstvo</small>
+    </div>
+  </div>
+</section>
+
+<section class="reasons">
+  <div class="wrap">
+    <span class="kicker">Zakaj mi</span>
+    <h2>Kaj nas loči od drugih izvajalcev</h2>
+    <p class="lead">Razlogi, zaradi katerih se naročniki k nam vračajo za vsak nov projekt.</p>
+    <div class="reasons-grid">
+      <div class="reason">
+        <span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><b>Lastna izvedbena ekipa</b><p>Ne podizvajamo — vgradnjo izvaja naša lastna, izkušena ekipa.</p></div>
+      </div>
+      <div class="reason">
+        <span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><b>Inženiring in materiali pod eno streho</b><p>Od tehnične zasnove do dobave materialov — brez usklajevanja med več izvajalci.</p></div>
+      </div>
+      <div class="reason">
+        <span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><b>Izkušnje v sedmih industrijskih panogah</b><p>Od cementarn do sežigalnic poznamo specifične zahteve vsake panoge.</p></div>
+      </div>
+      <div class="reason">
+        <span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><b>Podpora tudi po zaključku projekta</b><p>Redni pregledi in preventivno vzdrževanje podaljšajo življenjsko dobo vaše opreme.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="kicker">Spoznajmo se</span>
+    <h2>Radi bi spoznali vaš projekt</h2>
+    <p>Kontaktirajte nas za brezplačen posvet — odgovorimo hitro in konkretno.</p>
+    <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo-img logo-img-mono" src="slike/logo.png" alt="Termogradnje">
+        </a>
+        <p style="margin-top:16px;font-size:.92rem;max-width:320px">Natančnost v izvedbi. Celovite inženirske storitve za visokotemperaturne industrijske rešitve.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="proces.html">Kako delamo</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="trgovina.html">Izdelki</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Cankarjeva cesta 1, 1270 Litija</li>
+          <li><a href="tel:+38618995076">01 899 50 76</a></li>
+          <li><a href="mailto:info@termogradnje.si">info@termogradnje.si</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Termogradnje inženiring d.o.o. Vse pravice pridržane.</span>
+      <span>Politika sistema vodenja · Varovanje osebnih podatkov</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var menu=document.querySelector('.mobile-menu');
+  toggle.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

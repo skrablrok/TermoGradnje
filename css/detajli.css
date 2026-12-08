@@ -1,0 +1,83 @@
+/* =====================================================================
+   DETAJLI — typography for small numbers & labels, text decoration,
+   and the button system. Shared by every page; loaded after each
+   page's own styles so it refines them without rewriting them.
+   Direction taken from current Awwwards typography winners:
+   grotesk headlines + one refined monospace for every number/label.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap');
+
+:root{
+  --f-num:"Fragment Mono","IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-mono:var(--f-num);                       /* index.html: every mono label follows */
+  --ease-btn:cubic-bezier(.7,0,.2,1);
+}
+
+/* ---------- small numbers & micro labels ---------- */
+.kicker,.crumb,.t-num,.hero-count,.hud,.rf-card .n,.rf-card small,.pr-card .n,
+.stat span,.f-bottom,.gal-item .cap small,.hg-item .cap small,.lb .count{
+  font-family:var(--f-num);
+}
+.kicker,.t-num,.hero-count,.stat b,.rf-card .n,.lb .count,.h-cnt,.num{
+  font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1,"zero" 1;
+}
+.kicker{font-size:.76rem;font-weight:400;letter-spacing:.14em}
+/* section index: (01) Izdelki — replaces the plain dash */
+.kicker[data-idx]::before{content:"(" attr(data-idx) ")";width:auto;height:auto;background:none;opacity:.6;letter-spacing:.04em}
+/* count next to a heading: Storitve ⁽⁰⁶⁾ */
+.h-cnt{font-family:var(--f-num);font-size:max(.28em,12px);font-weight:400;letter-spacing:.04em;text-transform:none;
+  color:var(--accent,#e05b1f);vertical-align:top;position:relative;top:.45em;margin-left:.4em;white-space:nowrap}
+.hero-count b{font-weight:400}
+
+/* ---------- text links: hairline that draws in from the left ---------- */
+footer ul a,.crumb a,.f-bottom a{
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
+  transition:background-size .45s var(--ease-btn),color .2s;padding-bottom:1px}
+footer ul a:hover,.crumb a:hover,.f-bottom a:hover{background-size:100% 1px}
+
+/* ---------- buttons: text roll + arrow module + directional fill ---------- */
+.btn.is-enh{
+  display:inline-flex;align-items:stretch;justify-content:space-between;gap:0;padding:0;
+  line-height:1.2;box-shadow:none;transform:none;position:relative;overflow:hidden;isolation:isolate;
+  transition:color .35s var(--ease-btn),border-color .35s var(--ease-btn),background-color .35s;
+}
+.btn.is-enh::before{content:"";display:block;position:absolute;inset:0;z-index:-1;background:var(--btn-fill,#131a24);
+  transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease-btn)}
+.btn.is-enh:hover::before,.btn.is-enh:focus-visible::before{transform:scaleY(1)}
+.btn.is-enh:hover,.btn.is-enh:focus-visible{transform:none;box-shadow:none}
+.btn-primary.is-enh{--btn-fill:#9e3c0d;background:var(--accent,#e05b1f);color:#fff}
+.btn-primary.is-enh:hover{background:var(--accent,#e05b1f)}
+.btn-ghost.is-enh{--btn-fill:#fff;background:transparent;border:1px solid rgba(255,255,255,.36);color:#fff;backdrop-filter:none}
+.btn-ghost.is-enh:hover,.btn-ghost.is-enh:focus-visible{color:#131a24;border-color:#fff;background:transparent}
+
+.b-lab{display:block;overflow:hidden;height:1.2em;margin:16px 22px 16px 24px;white-space:nowrap}
+.b-roll{display:block;position:relative;transition:transform .5s var(--ease-btn)}
+.b-roll::after{content:attr(data-t);position:absolute;left:0;top:100%}
+.is-enh:hover .b-roll,.is-enh:focus-visible .b-roll{transform:translateY(-100%)}
+
+.b-ic{position:relative;display:grid;place-items:center;width:50px;flex:none;overflow:hidden;
+  border-left:1px solid rgba(255,255,255,.24);transition:border-color .35s}
+.btn-ghost.is-enh:hover .b-ic{border-color:rgba(19,26,36,.18)}
+.b-ic svg{width:12px;height:12px;grid-area:1/1;transition:transform .5s var(--ease-btn)}
+.b-ic svg+svg{transform:translate(-34px,34px)}
+.is-enh:hover .b-ic svg:first-child,.is-enh:focus-visible .b-ic svg:first-child{transform:translate(34px,-34px)}
+.is-enh:hover .b-ic svg+svg,.is-enh:focus-visible .b-ic svg+svg{transform:none}
+
+/* outlined text links (Poglej vse izdelke, Več o nas …): same roll + arrow, keep their own fill */
+.l-enh{gap:14px!important}
+.l-enh .b-lab{margin:0}
+.l-enh .b-ic{width:12px;border:0}
+
+/* small buttons in the shop keep their size */
+.btn.small.is-enh .b-lab{margin:11px 16px}
+.btn.small.is-enh .b-ic{width:38px}
+
+@media (max-width:720px){.btn.is-enh{width:100%}}
+@media (prefers-reduced-motion:reduce){
+  .b-roll,.b-ic svg,.btn.is-enh::before{transition:none}
+}
+
+/* ---------- small fixes found along the way ---------- */
+.page-band h1{line-height:1.1}                 /* subpage headlines inherited the 1.65 body line height */
+.l-enh .b-ic svg+svg{transform:translate(-18px,18px)}
+.l-enh:hover .b-ic svg:first-child{transform:translate(18px,-18px)}

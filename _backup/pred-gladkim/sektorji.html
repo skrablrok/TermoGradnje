@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sektorji — Termogradnje inženiring d.o.o.</title>
+<meta name="description" content="Specializirani smo za najzahtevnejše industrije: apno in cement, biomasne kotle, livarne, petrokemijo, aluminij, sežigalnice in opekarne.">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --ink-faint:#8b96a5;
+  --bg:#ffffff;
+  --bg-soft:#f5f7fa;
+  --bg-deep:#131a24;
+  --bg-deep2:#1c2734;
+  --accent:#e05b1f;
+  --accent-dark:#b8460f;
+  --accent-soft:#fdeee4;
+  --line:#e3e8ef;
+  --radius:0px;
+  --shadow:0 10px 30px rgba(19,26,36,.08);
+  --max:1140px;
+  --pt1:url(slike/web/1.jpg);
+  --pt2:url(slike/web/2.jpg);
+  --pt3:url(slike/web/3.jpg);
+  --pt4:url(slike/web/4.jpg);
+  --pt5:url(slike/web/1.jpg);
+  --pt6:url(slike/web/2.jpg);
+  --phf:url(slike/web/4.jpg);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0;scroll-margin-top:72px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:1.06rem}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.logo-img{height:44px;width:auto;display:block}
+.logo-img-mono{filter:brightness(0) invert(1)}
+nav.menu{display:flex;gap:28px;font-size:.94rem;font-weight:600;color:var(--ink-soft)}
+nav.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;padding:12px 24px;border-radius:0;font-weight:700;font-size:.94rem;transition:.2s;cursor:pointer;border:0}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,91,31,.35)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.nav .btn{padding:10px 20px}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;height:2.5px;background:var(--ink);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(19,26,36,.12)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 24px;font-weight:600;color:var(--ink-soft);border-top:1px solid var(--line);font-size:1rem}
+.mobile-menu a:active,.mobile-menu a:hover{color:var(--accent);background:var(--bg-soft)}
+.mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
+.mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
+
+/* ---------- PAGE HERO (full-bleed photo band) ---------- */
+.page-band{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:center;color:#fff;background-size:cover;background-position:center}
+.page-band::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(19,26,36,.93) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.28) 100%)}
+.page-band .wrap{position:relative;z-index:1;padding:104px 24px 48px}
+.page-band .crumb{color:#aab5c2}
+.page-band .crumb a:hover{color:var(--accent)}
+.page-band h1{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 16px;color:#fff}
+.page-band h1 em{font-style:normal;color:var(--accent)}
+.page-band p{color:#c7cfd9;max-width:600px;font-size:1.06rem}
+.crumb{font-size:.82rem;color:var(--ink-faint)}
+.crumb a:hover{color:var(--accent)}
+
+/* ---------- SECTORS (dark typographic index) ---------- */
+.sectors{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff}
+.sectors .lead{color:#b9c3cf}
+.sectors-lead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-top:12px}
+.sectors-lead .lead{margin:0}
+.intro-stats{display:flex;gap:32px;flex:none}
+.intro-stats div{display:flex;flex-direction:column}
+.intro-stats b{font-size:1.9rem;font-weight:800;color:var(--accent);letter-spacing:-.02em;line-height:1}
+.intro-stats span{font-size:.76rem;color:#8b96a5;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.sect-note{margin-top:28px;font-size:.9rem;color:#8b96a5}
+.sect-note a{color:var(--accent);font-weight:700}
+.sect-note a:hover{color:#fff}
+.photo{background-size:cover;background-position:center}
+
+/* ---------- SECTOR CARD GRID ---------- */
+.sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.sector-card{
+  position:relative;overflow:hidden;min-height:320px;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:26px 24px;
+  background-size:cover;background-position:center;
+  border:1px solid rgba(255,255,255,.12);transition:.3s;
+}
+.sector-card::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,26,36,.94) 0%,rgba(19,26,36,.4) 55%,rgba(19,26,36,.12) 100%);transition:.3s}
+.sector-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.sector-card:hover::before{background:linear-gradient(0deg,rgba(19,26,36,.97) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.24) 100%)}
+.sector-card .snum{position:relative;z-index:1;font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.sector-card h3{position:relative;z-index:1;font-size:1.22rem;margin-bottom:10px;color:#fff}
+.sector-card p{position:relative;z-index:1;color:#b9c3cf;font-size:.88rem}
+
+/* ---------- APPROACH STEPS ---------- */
+.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
+.approach{padding:28px 26px;border:1px solid var(--line);background:#fff;transition:.25s}
+.approach:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-4px)}
+.approach .anum{font-size:2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:14px;letter-spacing:-.02em}
+.approach h3{font-size:1.05rem;margin-bottom:8px}
+.approach p{color:var(--ink-soft);font-size:.92rem}
+
+/* ---------- SERVICES CROSS-LINK ---------- */
+.xlink-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.xlink-pill{display:flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--line);font-weight:700;font-size:.92rem;color:var(--ink);transition:.2s}
+.xlink-pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 320px at 50% 0%,rgba(224,91,31,.2),transparent 65%);pointer-events:none}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band .kicker{color:#f0895a}
+.cta-band h2{color:#fff}
+.cta-band p{color:#b9c3cf;margin:0 auto 28px;max-width:520px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+
+footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.83rem;color:#77828f}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .sector-grid{grid-template-columns:repeat(2,1fr)}
+  .approach-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  nav.menu{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
+  .sector-grid{grid-template-columns:1fr}
+  .sectors-lead{align-items:flex-start}
+  .page-band{min-height:300px}
+  .page-band .wrap{padding-top:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+  /* menu links centred in the header (desktop) */
+  @media(min-width:861px){
+    .nav{position:relative}
+    .nav nav.menu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+    </a>
+    <nav class="menu">
+      <a href="storitve.html">Storitve</a>
+      <a href="sektorji.html" class="active">Sektorji</a>
+      <a href="galerija.html">Galerija</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="reference.html">Reference</a>
+      <a href="trgovina.html">Izdelki</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu">
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="galerija.html">Galerija</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
+    <a href="trgovina.html">Izdelki</a>
+    <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="page-band" style="background-image:var(--phf)">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Domov</a> / <span style="color:#fff">Sektorji</span></div>
+    <span class="kicker">Sektorji</span>
+    <h1>Specializirani za <em>najzahtevnejše industrije</em></h1>
+    <p>Naše rešitve so preizkušene v okoljih, kjer temperature in zahteve ne dopuščajo kompromisov — od cementarn do sežigalnic. Izberite sektor s seznama za več informacij.</p>
+  </div>
+</div>
+
+<section class="sectors">
+  <div class="wrap">
+    <div class="sectors-lead">
+      <p class="lead">Od cementarn do sežigalnic — vsaka industrija ima svoje temperaturne in kemične zahteve. Spodaj so panoge, kjer imamo največ izkušenj.</p>
+      <div class="intro-stats">
+        <div><b>7</b><span>panog</span></div>
+        <div><b>20+</b><span>let izkušenj</span></div>
+      </div>
+    </div>
+    <div class="sector-grid">
+      <div class="sector-card" style="background-image:var(--pt1)">
+        <span class="snum">Sektor 01</span>
+        <h3>Apno in cement</h3>
+        <p>Obzidave rotacijskih peči, izmenjevalnikov in hladilnikov klinkerja. Materiali, odporni na abrazijo, alkalije in visoke temperature, zagotavljajo dolgo življenjsko dobo linij za proizvodnjo apna in cementa.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt2)">
+        <span class="snum">Sektor 02</span>
+        <h3>Biomasni kotli</h3>
+        <p>Ognjevzdržne obloge kurišč in kotlov na biomaso. Pravilna izbira materialov zmanjšuje nalepljanje pepela, izboljšuje izgorevanje in podaljšuje intervale med remonti.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt3)">
+        <span class="snum">Sektor 03</span>
+        <h3>Livarne in jeklarska industrija</h3>
+        <p>Obzidave ponev, elektroobločnih in ogrevalnih peči ter livnih žlebov. Materiali, odporni na taline in žlindro, za zanesljivo in varno obratovanje jeklarn in livarn.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt4)">
+        <span class="snum">Sektor 04</span>
+        <h3>Petrokemična industrija</h3>
+        <p>Ognjevzdržne in izolacijske obloge reaktorjev, reformerjev in dimovodnih kanalov. Rešitve za agresivna kemična okolja in visoke procesne temperature.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt5)">
+        <span class="snum">Sektor 05</span>
+        <h3>Livarne aluminija</h3>
+        <p>Obloge talilnih in vzdrževalnih peči za aluminij. Materiali z nizko omočljivostjo zmanjšujejo oprijem taline in korozijo ter izboljšujejo energetsko učinkovitost.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt6)">
+        <span class="snum">Sektor 06</span>
+        <h3>Sežigalnice</h3>
+        <p>Obzidave kurišč in kotlov za termično obdelavo odpadkov. Materiali, odporni na kemično agresivne dimne pline in velika temperaturna nihanja.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt1)">
+        <span class="snum">Sektor 07</span>
+        <h3>Tovarne opek</h3>
+        <p>Obzidave in izolacije tunelskih peči ter peči za žganje opeke. Rešitve za enakomerno temperaturno polje in nižjo porabo energije.</p>
+      </div>
+    </div>
+    <p class="sect-note">Vaše industrije ni na seznamu? <a href="index.html#kontakt">Kontaktirajte nas</a> — prilagodimo se tudi drugim visokotemperaturnim aplikacijam.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Naš pristop</span>
+    <h2>Vsaka panoga ima svoje zahteve</h2>
+    <p class="lead">Preden predlagamo rešitev, spoznamo posebnosti vašega procesa — temperaturne obremenitve, kemično okolje in dinamiko obratovanja.</p>
+    <div class="approach-grid">
+      <div class="approach">
+        <div class="anum">01</div>
+        <h3>Analiza obratovalnih pogojev</h3>
+        <p>Pregledamo temperaturne profile, kemično izpostavljenost in mehanske obremenitve, specifične za vašo panogo.</p>
+      </div>
+      <div class="approach">
+        <div class="anum">02</div>
+        <h3>Izbira ustreznih materialov</h3>
+        <p>Iz naše ponudbe izberemo materiale, ki najbolje prenesejo pogoje vaše industrije — od abrazije do agresivnih plinov.</p>
+      </div>
+      <div class="approach">
+        <div class="anum">03</div>
+        <h3>Prilagojena izvedba</h3>
+        <p>Vgradnjo prilagodimo dinamiki obratovanja vašega obrata, da čim bolj skrajšamo čas zastoja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-soft)">
+  <div class="wrap">
+    <span class="kicker">Povezano</span>
+    <h2>Storitve, ki jih najpogosteje izvajamo v teh panogah</h2>
+    <div class="xlink-list">
+      <a class="xlink-pill" href="storitve.html">Inženiring</a>
+      <a class="xlink-pill" href="storitve.html">Izvedba</a>
+      <a class="xlink-pill" href="storitve.html">Nadzor</a>
+      <a class="xlink-pill" href="storitve.html">Vzdrževanje in servis</a>
+      <a class="xlink-pill" href="trgovina.html">Materiali in izdelki</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="kicker">Vaša panoga?</span>
+    <h2>Kontaktirajte nas za prilagojeno rešitev</h2>
+    <p>Tudi če vaše panoge ni na seznamu, se z veseljem prilagodimo drugim visokotemperaturnim aplikacijam.</p>
+    <a class="btn btn-primary" href="index.html#kontakt">Povprašajte nas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo-img" src="slike/logo-svetel.png" alt="Termogradnje">
+        </a>
+        <p style="margin-top:16px;font-size:.92rem;max-width:320px">Natančnost v izvedbi. Celovite inženirske storitve za visokotemperaturne industrijske rešitve.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="trgovina.html">Izdelki</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Cankarjeva cesta 1, 1270 Litija</li>
+          <li><a href="tel:+38618995076">01 899 50 76</a></li>
+          <li><a href="mailto:info@termogradnje.si">info@termogradnje.si</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Termogradnje inženiring d.o.o. Vse pravice pridržane.</span>
+      <span>Politika sistema vodenja · Varovanje osebnih podatkov</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var menu=document.querySelector('.mobile-menu');
+  toggle.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

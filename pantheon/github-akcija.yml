@@ -1,0 +1,55 @@
+# Vsako noč (in na zahtevo) prenese artikle iz PANTHEON-a in posodobi data/products.js.
+# Gesla so v: GitHub → repozitorij → Settings → Secrets and variables → Actions
+#   PANTHEON_URL, PANTHEON_UPORABNIK, PANTHEON_GESLO, PANTHEON_BAZA (po potrebi PANTHEON_ZETON)
+# Ročni zagon: zavihek Actions → "PANTHEON sinhronizacija" → Run workflow.
+name: PANTHEON sinhronizacija
+
+on:
+  schedule:
+    - cron: "17 1 * * *"        # vsak dan ob 02:17 / 03:17 po slovenskem času
+  workflow_dispatch:
+    inputs:
+      prisili:
+        description: "Zapiši tudi, če je artiklov bistveno manj kot prej"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pantheon-sync
+  cancel-in-progress: false
+
+jobs:
+  sinhronizacija:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prenos artiklov iz PANTHEON-a
+        env:
+          PANTHEON_URL: ${{ secrets.PANTHEON_URL }}
+          PANTHEON_UPORABNIK: ${{ secrets.PANTHEON_UPORABNIK }}
+          PANTHEON_GESLO: ${{ secrets.PANTHEON_GESLO }}
+          PANTHEON_BAZA: ${{ secrets.PANTHEON_BAZA }}
+          PANTHEON_ZETON: ${{ secrets.PANTHEON_ZETON }}
+        run: node pantheon/sync.mjs --vir api ${{ inputs.prisili && '--prisili' || '' }}
+
+      - name: Objava sprememb
+        run: |
+          rm -f pantheon/products.prejsnji.js
+          if git diff --quiet -- data/products.js slike/izdelki; then
+            echo "Ni sprememb."
+          else
+            git config user.name "pantheon-sync"
+            git config user.email "pantheon-sync@users.noreply.github.com"
+            git add data/products.js slike/izdelki
+            git commit -m "Izdelki: posodobitev iz PANTHEON-a ($(date -u +%Y-%m-%d))"
+            git push
+          fi
